@@ -1,0 +1,9 @@
+# Local editor files and working copies
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*~
+/tmp/
+/output/

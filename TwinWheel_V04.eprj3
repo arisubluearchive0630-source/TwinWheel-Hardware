@@ -1,0 +1,65 @@
+{
+  "name": "TwinWheel_V04",
+  "format": "folder",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "profile": {
+    "boards": {
+      "59ffb979411318c7": {
+        "uuid": "59ffb979411318c7",
+        "title": "v0.4",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "6f84e92dcfb97b09": {
+        "uuid": "6f84e92dcfb97b09",
+        "name": "TwinWheel",
+        "board": "59ffb979411318c7",
+        "source": "",
+        "version": "1797610026465",
+        "updateTime": 1797610026465
+      }
+    },
+    "sheets": {
+      "2615c7391641dfc2": {
+        "uuid": "2615c7391641dfc2",
+        "title": "V04",
+        "schematic_uuid": "6f84e92dcfb97b09",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797610026465",
+        "updateTime": 1797610026465
+      }
+    },
+    "pcbs": {
+      "cd6f1a7f88064a7f": {
+        "uuid": "cd6f1a7f88064a7f",
+        "title": "V04",
+        "board": "59ffb979411318c7",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797685463085",
+        "updateTime": 1797685463085
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {},
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  },
+  "content": "v0.4 工程草案 / CHECK U1 U2 J4 S1 BOM BEFORE FAB",
+  "cbb_project": 0,
+  "archive": false,
+  "thumb": ""
+}

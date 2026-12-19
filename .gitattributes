@@ -1,0 +1,8 @@
+# Preserve JLCEDA's on-disk format. Resolve competing design changes in EDA.
+*.eprj3 -text -merge
+*.epcb2 -text -merge
+*.esch2 -text -merge
+*.ecfg -text -merge
+*.md text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
