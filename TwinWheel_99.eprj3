@@ -1,5 +1,5 @@
 {
-  "name": "TwinWheel_V04",
+  "name": "TwinWheel_99",
   "format": "folder",
   "ticket": 1,
   "g_ticket": 1,
@@ -22,8 +22,8 @@
         "name": "TwinWheel",
         "board": "59ffb979411318c7",
         "source": "",
-        "version": "1797610026465",
-        "updateTime": 1797610026465
+        "version": "1797693036911",
+        "updateTime": 1797693036911
       }
     },
     "sheets": {
@@ -33,8 +33,8 @@
         "schematic_uuid": "6f84e92dcfb97b09",
         "zIndex": 1,
         "source": "",
-        "version": "1797610026465",
-        "updateTime": 1797610026465
+        "version": "1797693036911",
+        "updateTime": 1797693036911
       }
     },
     "pcbs": {
@@ -44,8 +44,8 @@
         "board": "59ffb979411318c7",
         "parent_uuid": "",
         "source": "",
-        "version": "1797685463085",
-        "updateTime": 1797685463085
+        "version": "1797693344247",
+        "updateTime": 1797693344247
       }
     },
     "panels": {},
@@ -58,7 +58,7 @@
     "defaultSheet": "",
     "settings": {}
   },
-  "content": "v0.4 工程草案 / CHECK U1 U2 J4 S1 BOM BEFORE FAB",
+  "content": "V04 / 99.6 mm / 3S / 2 x SW / VERIFY PRIOR TO FAB",
   "cbb_project": 0,
   "archive": false,
   "thumb": ""
