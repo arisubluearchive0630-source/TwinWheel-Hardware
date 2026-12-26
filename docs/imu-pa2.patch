@@ -1,0 +1,63 @@
+--- a/Runtime/Universal/IIC.c
++++ b/Runtime/Universal/IIC.c
+@@ -4,15 +4,15 @@
+ #include <stdbool.h>
+ 
+ #define SDA DL_GPIO_PIN_22
+-#define SCL DL_GPIO_PIN_21
++#define SCL DL_GPIO_PIN_2
+ #define HALF_PERIOD_US 5U
+ #define CLOCK_TIMEOUT_US 1000U
+ #define BUS_CLEAR_CLOCKS 9U
+ 
+ /**
+- * 用途　系统初始化后启用 PA21、PA22 上的单主机软件 IIC。
++ * 用途　系统初始化后启用 PA2、PA22 上的单主机软件 IIC。
+  * 实现　先禁用输出并预置高电平，再打开输入采样和 HIZ1 硬件开漏，最后使能输出。
+- * 功能　释放 PA21 (SCL) 和 PA22 (SDA)，写 0 拉低，写 1 释放。
++ * 功能　释放 PA2 (SCL) 和 PA22 (SDA)，写 0 拉低，写 1 释放。
+  * 限制　两线都需要外部 3.3 V 上拉。初始化不检测总线，后续传输依赖运行中的 TIMA0。
+  * 输入　无参数，须先调用 SYSCFG_DL_init。
+  * 输出　无返回值，线路异常由首次传输报告。
+@@ -22,9 +22,9 @@
+     DL_GPIO_disableOutput(GPIOA, SDA | SCL);
+     DL_GPIO_setPins(GPIOA, SDA | SCL); /* 预置释放状态，避免使能时拉低总线 */
+     DL_GPIO_initDigitalInput(IOMUX_PINCM47); /* PA22 SDA */
+-    DL_GPIO_initDigitalInput(IOMUX_PINCM46); /* PA21 SCL */
++    DL_GPIO_initDigitalInput(IOMUX_PINCM7); /* PA2 SCL */
+     DL_GPIO_enableHiZ(IOMUX_PINCM47);
+-    DL_GPIO_enableHiZ(IOMUX_PINCM46);
++    DL_GPIO_enableHiZ(IOMUX_PINCM7);
+     DL_GPIO_enableOutput(GPIOA, SDA | SCL);
+ }
+ 
+--- a/tests/mpu6050/test_bus.c
++++ b/tests/mpu6050/test_bus.c
+@@ -6,7 +6,7 @@
+ #include "Runtime/Universal/delay_us.h"
+ 
+ #define SDA DL_GPIO_PIN_22
+-#define SCL DL_GPIO_PIN_21
++#define SCL DL_GPIO_PIN_2
+ 
+ static uint32_t released; /* 主机当前释放的引脚 */
+ static unsigned clocks; /* 全部 SCL 上升沿，包括 STOP 准备阶段 */
+--- a/tests/mpu6050/ti_msp_dl_config.h
++++ b/tests/mpu6050/ti_msp_dl_config.h
+@@ -20,7 +20,7 @@
+ extern TestSysTick testTicks;
+ #define SysTick (&testTicks)
+ 
+-#define DL_GPIO_PIN_21 (1U << 21)
++#define DL_GPIO_PIN_2 (1U << 2)
+ #define DL_GPIO_PIN_22 (1U << 22)
+ #define GPIOA 0
+ #define DL_GPIO_disableOutput(port, pins) ((void)0)
+--- a/tests/mpu6050/REVIEW.md
++++ b/tests/mpu6050/REVIEW.md
+@@ -42,4 +42,4 @@
+ 
+ 1. 确认安装后 X 轴竖直、正负方向正确。向两侧各转已知角度，再静置 60 秒，分别记录转动误差和停转漂移。当前算法只有 Rx 参与偏航积分，Ry、Rz 用于静止判定。
+ 2. 在真实温升和振动下复查 [阈值](../../Runtime/Communication/MPU6050.c#L128)，尤其是 ±0.30 °/s 的零偏修正范围。极慢匀速转动仍可能与温漂混淆。
+-3. 用逻辑分析仪检查 PA21、PA22 的上拉、补钟和 STOP 波形，观察串口输出前后的最长采样间隔。32 MHz 下 SysTick 每 524.288 ms 回绕，单次间隔达到一个完整周期后仅凭两个计数值无法恢复实际时长。
++3. 用逻辑分析仪检查 PA2、PA22 的上拉、补钟和 STOP 波形，观察串口输出前后的最长采样间隔。32 MHz 下 SysTick 每 524.288 ms 回绕，单次间隔达到一个完整周期后仅凭两个计数值无法恢复实际时长。

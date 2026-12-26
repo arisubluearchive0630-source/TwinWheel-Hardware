@@ -1,0 +1,55 @@
+//@cliArgs --device "MSPM0G3507" --package "LQFP-64(PM)" --part "Default"
+//@v2CliArgs --device "MSPM0G3507" --package "LQFP-64(PM)"
+// Planning only. Do not flash. No motor-safe initialization is implied.
+const SYSCTL = scripting.addModule("/ti/driverlib/SYSCTL");
+SYSCTL.forceDefaultClkConfig = true;
+SYSCTL.clockTreeEn = true;
+const adc = scripting.addModule("/ti/driverlib/ADC12", {}, false).addInstance();
+adc.$name="SENSE";
+adc.samplingOperationMode="sequence";
+adc.endAdd=2;
+adc.sampClkSrc="DL_ADC12_CLOCK_ULPCLK";
+adc.sampClkDiv="DL_ADC12_CLOCK_DIVIDE_8";
+adc.sampleTime0="10 us";
+adc.peripheral.$assign="ADC0";
+["PA25","PA24","PB20"].forEach((pin,i)=>{
+ adc["adcMem"+i+"chansel"]="DL_ADC12_INPUT_CHAN_"+[2,3,6][i];
+ adc.peripheral["adcPin"+[2,3,6][i]].$assign=pin;
+});
+const bus=scripting.addModule("/ti/driverlib/I2C",{},false).addInstance();
+bus.$name="OLED";
+bus.basicEnableController=true;
+bus.peripheral.$assign="I2C1";
+bus.peripheral.sdaPin.$assign="PB3";
+bus.peripheral.sclPin.$assign="PB2";
+const uart=scripting.addModule("/ti/driverlib/UART",{},false).addInstance();
+uart.$name="VOFA";
+uart.peripheral.$assign="UART0";
+uart.targetBaudRate=115200;
+uart.peripheral.txPin.$assign="PA10";
+uart.peripheral.rxPin.$assign="PA11";
+const pwm=scripting.addModule("/ti/driverlib/PWM",{},false).addInstance();
+pwm.$name="MOTOR";
+pwm.timerCount=1600;
+pwm.peripheral.$assign="TIMG0";
+pwm.peripheral.ccp0Pin.$assign="PA12";
+pwm.peripheral.ccp1Pin.$assign="PA13";
+const gpio=scripting.addModule("/ti/driverlib/GPIO",{},false);
+function group(name,items,input){
+ const g=gpio.addInstance();
+ g.$name=name;
+
+ g.associatedPins.create(items.length);
+ items.forEach(([n,p],i)=>{
+  const x=g.associatedPins[i];
+  x.$name=n;
+  x.assignedPort="PORT"+p[0];x.assignedPin=p.slice(1);
+  if(input)x.direction="INPUT";
+ });
+}
+
+group("QTI",[["QTI1","A14"],["QTI2","A15"],["QTI3","A16"],["QTI4","A17"],["QTI5","A18"],["QTI6","B18"],["QTI7","B19"],["QTI8","A21"]],true);
+group("KEY",[["KEY1","A23"],["KEY2","A28"],["KEY3","A31"],["KEY4","A0"]],true);
+group("ENC",[["LA","A26"],["LB","A27"],["RA","B6"],["RB","B7"]],true);
+group("OTHER",[["FAULT","A7"],["SCL","A2"],["SDA","A22"]],true);
+group("DRIVE",[["SLEEP","B24"],["DL","B8"],["DR","B9"],["BUZZ","A8"]],false);
